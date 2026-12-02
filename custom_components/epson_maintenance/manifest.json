@@ -1,0 +1,14 @@
+{
+  "domain": "epson_maintenance",
+  "name": "Epson Printer Maintenance",
+  "codeowners": [
+    "@mikedd732"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/the-mike-d/epson-maintenance-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/the-mike-d/epson-maintenance-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

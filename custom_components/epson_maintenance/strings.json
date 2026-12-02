@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add an Epson printer",
+        "description": "Enter the printer's IP address. Port 9100 is the standard raw print port on Epson network printers.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the printer on that address and port. Make sure it is on and connected to the network."
+    },
+    "abort": {
+      "already_configured": "This printer is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer address",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the printer on that address and port."
+    }
+  },
+  "entity": {
+    "button": {
+      "nozzle_check": {
+        "name": "Nozzle check"
+      },
+      "head_cleaning": {
+        "name": "Head cleaning"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    },
+    "sensor": {
+      "last_nozzle_check": {
+        "name": "Last nozzle check"
+      },
+      "last_head_cleaning": {
+        "name": "Last head cleaning"
+      },
+      "next_nozzle_check": {
+        "name": "Next nozzle check"
+      }
+    },
+    "select": {
+      "schedule_day": {
+        "name": "Nozzle check schedule"
+      }
+    },
+    "time": {
+      "schedule_time": {
+        "name": "Nozzle check time"
+      }
+    }
+  }
+}
