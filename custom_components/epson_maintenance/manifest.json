@@ -2,7 +2,7 @@
   "domain": "epson_maintenance",
   "name": "Epson Printer Maintenance",
   "codeowners": [
-    "@mikedd732"
+    "@the-mike-d"
   ],
   "config_flow": true,
   "documentation": "https://github.com/the-mike-d/epson-maintenance-ha",
