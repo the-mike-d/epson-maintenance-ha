@@ -23,6 +23,8 @@ CMD_NOZZLE_CHECK = b"NC\x02\x00\x00\x00"
 CMD_HEAD_CLEANING = b"CH\x02\x00\x00\x00"  # 00 = clean all colours
 # Job end: tells the printer the job is finished so it ejects the page.
 CMD_JOB_END = b"JE\x01\x00\x00"
+# ESC/P form feed: eject the sheet the nozzle-check pattern was printed on.
+FORM_FEED = b"\x0c"
 
 
 class PrinterError(Exception):
@@ -37,6 +39,7 @@ def build_job(command: bytes) -> bytes:
         + ENTER_REMOTE
         + command
         + EXIT_REMOTE
+        + FORM_FEED
         + INITIALIZE
         + ENTER_REMOTE
         + CMD_JOB_END
