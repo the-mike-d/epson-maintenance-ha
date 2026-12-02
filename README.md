@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.png" alt="Epson Printer Maintenance icon" width="128"></p>
+
 # Epson Printer Maintenance for Home Assistant
 
 Run Epson nozzle checks on a schedule, and trigger nozzle checks or head
