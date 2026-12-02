@@ -21,6 +21,8 @@ EXIT_REMOTE = b"\x1b\x00\x00\x00"
 
 CMD_NOZZLE_CHECK = b"NC\x02\x00\x00\x00"
 CMD_HEAD_CLEANING = b"CH\x02\x00\x00\x00"  # 00 = clean all colours
+# Job end: tells the printer the job is finished so it ejects the page.
+CMD_JOB_END = b"JE\x01\x00\x00"
 
 
 class PrinterError(Exception):
@@ -29,7 +31,17 @@ class PrinterError(Exception):
 
 def build_job(command: bytes) -> bytes:
     """Wrap one Remote Mode command in a complete job."""
-    return EXIT_PACKET_MODE + INITIALIZE + ENTER_REMOTE + command + EXIT_REMOTE + INITIALIZE
+    return (
+        EXIT_PACKET_MODE
+        + INITIALIZE
+        + ENTER_REMOTE
+        + command
+        + EXIT_REMOTE
+        + INITIALIZE
+        + ENTER_REMOTE
+        + CMD_JOB_END
+        + EXIT_REMOTE
+    )
 
 
 async def async_send(host: str, port: int, payload: bytes, timeout: float = 10) -> None:
