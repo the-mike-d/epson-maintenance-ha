@@ -31,15 +31,19 @@ class PrinterError(Exception):
     """The printer could not be reached or refused the job."""
 
 
-def build_job(command: bytes) -> bytes:
-    """Wrap one Remote Mode command in a complete job."""
+def build_job(command: bytes, eject: bool = False) -> bytes:
+    """Wrap one Remote Mode command in a complete job.
+
+    ``eject`` adds a form feed for commands that print a page (nozzle check),
+    so the sheet comes out. Head cleaning prints nothing and must not feed paper.
+    """
     return (
         EXIT_PACKET_MODE
         + INITIALIZE
         + ENTER_REMOTE
         + command
         + EXIT_REMOTE
-        + FORM_FEED
+        + (FORM_FEED if eject else b"")
         + INITIALIZE
         + ENTER_REMOTE
         + CMD_JOB_END

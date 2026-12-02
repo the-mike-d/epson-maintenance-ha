@@ -118,7 +118,9 @@ class PrinterManager:
         error: str | None = None
         async with self._lock:
             try:
-                await async_send(self.host, self.port, build_job(COMMANDS[action]))
+                await async_send(
+                    self.host, self.port, build_job(COMMANDS[action], eject=action == ACTION_NOZZLE_CHECK)
+                )
             except PrinterError as err:
                 error = str(err)
                 _LOGGER.warning("%s for %s failed: %s", action, self.title, err)
